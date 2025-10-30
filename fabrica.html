@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        #resultado {
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 50%;
+            margin: 40px auto;
+            background-color: #fff;
+        }
+        .excelente {
+            color: green;
+        }
+        .aceptable {
+            color: yellow;
+        }
+        .bajo {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Control de Producción</h1>
+    <div id="resultado"></div>
+
+    <script>
+        // Ingreso de datos iniciales
+        let operario = prompt("Ingrese el nombre del operario:");
+        let producto = prompt("Ingrese el tipo de producto (A, B, C):");
+
+        // Asignar costo unitario según el tipo de producto
+        let costoUnitario;
+        switch (producto.toUpperCase()) {
+            case "A":
+                costoUnitario = 5000;
+                break;
+            case "B":
+                costoUnitario = 7000;
+                break;
+            case "C":
+                costoUnitario = 10000;
+                break;
+            default:
+                alert("Producto no válido");
+                costoUnitario = 0;
+        }
+
+        // Registro de producción diaria
+        let totalPiezas = 0;
+        let registros = [];
+        let dia = 1;
+        while (true) {
+            let piezas = parseInt(prompt(`Ingrese la cantidad de piezas producidas el día ${dia}:`));
+            totalPiezas += piezas;
+            registros.push(piezas);
+            let respuesta = prompt("¿Desea registrar otro día? (si/no)");
+            if (respuesta.toLowerCase() !== "si") {
+                break;
+            }
+            dia++;
+        }
+
+        // Evaluar rendimiento del operario
+        let rendimiento;
+        if (totalPiezas < 50) {
+            rendimiento = "Bajo rendimiento";
+        } else if (totalPiezas >= 50 && totalPiezas <= 100) {
+            rendimiento = "Rendimiento aceptable";
+        } else {
+            rendimiento = "Rendimiento excelente";
+        }
+
+        // Mostrar resultados
+        let resultadoHTML = `
+            <h2>Resultados</h2>
+            <p>Operario: ${operario}</p>
+            <p>Producto: Componente ${producto.toUpperCase()}</p>
+        `;
+        for (let i = 0; i < registros.length; i++) {
+            resultadoHTML += `<p>Día ${i + 1}: ${registros[i]} piezas</p>`;
+        }
+        resultadoHTML += `
+            <p>Total piezas: ${totalPiezas}</p>
+            <p>Costo unitario: $${costoUnitario.toLocaleString()}</p>
+            <p>Costo total: $${(totalPiezas * costoUnitario).toLocaleString()}</p>
+            <p class="${rendimiento.includes("excelente") ? "excelente" : rendimiento.includes("aceptable") ? "aceptable" : "bajo"}">${rendimiento}</p>
+        `;
+        document.getElementById("resultado").innerHTML = resultadoHTML;
+    </script>
+</body>
+</html>
+
+
+
+</body>
+</html>
